@@ -20,16 +20,13 @@ pipeline {
         }
     }
 
-    post {
-        success {
-            githubNotify context: 'jenkins/build',
-                         status: 'SUCCESS',
-                         description: 'Build passed'
-        }
-        failure {
-            githubNotify context: 'jenkins/build',
-                         status: 'FAILURE',
-                         description: 'Build failed'
-        }
+post {
+    success {
+        echo 'Build passed'
     }
+    failure {
+        echo 'Build failed'
+    }
+}
+
 }
