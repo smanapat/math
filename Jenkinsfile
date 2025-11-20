@@ -15,9 +15,11 @@ pipeline {
 
         stage('Build') {
             steps {
-                sh 'make -j$(nproc)'
+                sh 'make'
             }
         }
+    }
+
     post {
         success {
             githubNotify context: 'jenkins/build',
@@ -30,7 +32,4 @@ pipeline {
                          description: 'Build failed'
         }
     }
-
-    }
 }
-
