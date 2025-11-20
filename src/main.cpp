@@ -4,7 +4,6 @@
 
 int main() {
     io_utils::print_welcome();
-jvjmfv
     int a = io_utils::read_int("Enter first integer: ");
     int b = io_utils::read_int("Enter second integer: ");
 
